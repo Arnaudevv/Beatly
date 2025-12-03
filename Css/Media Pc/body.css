@@ -1,0 +1,33 @@
+html, body {
+    margin: 0;
+    padding: 0; 
+    height: 100vh;    /* altura igual a la ventana visible */
+    overflow: hidden;
+    background-color: rgb(26, 23, 23);
+    user-select: none;}
+
+
+.main_div{
+    border: 0px solid red;
+    height: calc(100vh - 105px); 
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;}
+
+
+
+
+
+
+.biblioteca {
+    background-color: black;
+    margin-left: 10px;
+    height: calc(100vh - 110px);
+    width: 500px;
+    border: 0px solid rgb(85, 255, 0);
+    border-radius: 10px; 
+    overflow: hidden;
+    white-space: nowrap;
+    transition: width 0.3s ease;}
+
