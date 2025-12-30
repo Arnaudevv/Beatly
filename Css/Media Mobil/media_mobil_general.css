@@ -1,34 +1,37 @@
-@media (max-width: 1000px) {
-    .main_div {
-        display: flex;
-        flex-direction: column;
-        justify-content: flex-start;
-        align-items: center; }
-    .biblioteca{
-        display: none;
-        width: 0px;}
-    .home{
-        width: 96vw;
-        height: 80vh; 
-        margin-bottom: 10px;
-        transition: height 0.3s ease-out, opacity 0.3s ease-out}
+@media (max-width: 870px) {
+.main_div {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center; 
+    position: relative; 
+}
 
+/* ESTADO BASE: Home visible */
+.home {
+    width: 96vw;
+    height: 80vh; 
+    margin-bottom: 10px;
+    transition: height 0.3s ease-out, opacity 0.3s ease-out;
+    opacity: 1;
+}
+
+/* Esta clase .home_hidden se añadirá con JS */
+.home.hidden {
+    height: 0px;
+    opacity: 0;
+    pointer-events: none;
+}
+.biblioteca.active {
+    height: 80vh;
+    opacity: 1;
+    pointer-events: all;
+    margin-bottom: 10px;
+}
 /* ------------------- - CONTROL ALTURA ---------------- */
 @media (max-height: 380px) {
-    .home{
-    height: 0px;
-    opacity: 0;}
-    .main_div{
-    margin-top: 0px;
-    }
-
+    .home { height: 0px; opacity: 0; }
+    .main_div { margin-top: 0px; }
 }
 
-
-
 }
-
-
-
-
-

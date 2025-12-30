@@ -1,110 +1,109 @@
-@media (min-width: 1001px) {
 
+/* ----------------------   MEDIA --> MAX-WIDTH 870PX  --------------------*/
+@media (min-width: 870px) {
+
+/* CONTENEDOR PRINCIPAL DE REPROPDUCTOR */
 .reproductor {
     background-color: black;
     margin-right: 10px;
     height: calc(100vh - 110px);
     min-width: 300px;
-    border: 0px solid blue;
     border-radius: 10px; 
-    transition: min-width 0.3s ease-out}
-.icon_reproductor_fo_fullheight_white, .icon_reproductor_fo_fullheight_red, .reproductor_fo_fullheight_label, .reproductor_fo_fullheight{
-    display: none; }
+    transition: min-width 0.3s ease-out
+}
+/* Icono para desplegar el reproductor en media mobil --> OCULTO*/
+.icon_reproductor_fo_fullheight_white, .icon_reproductor_fo_fullheight_red, .reproductor_fo_fullheight_label, .reproductor_fo_fullheight{display: none; }
 
+/* DIV CON TODO EL MATERIAL DE REPRODUCTOR */
 .div_contenido_reproductor{
-    border: 0px solid blue;
     height: 100%;
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: flex-start;
-    overflow: hidden; }
+    overflow: hidden; 
+}
 
-/* ---- CONTENIDO DEL SINGLE ---- */
+/* ---- CONTENIDO DEL SINGLE (imagen y titulos)---- */
 .div_contingut_single_reproductor{
-    margin: 0px 0px 0px 0px;
-    border: 0px solid yellow;
-    width: auto;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: flex-start;
-    gap: 15px;
-    transition: transform 0.3s ease-out; }
-.img_single_reproductor{
-    height: 250px;
-    margin: 20px 0px 0px 0px;
-    width: auto;
-    border-radius: 5px;
-    transition: height 0.3s ease-out, opacity 0.2s ease-out;}
-    
-/* --- TITULO SINGLE - AUTOR --- */
-.reproductor_names{
-    border: 0px solid blueviolet;
-    margin-right: 10px;
-    width: 140px;
-    overflow: hidden;
-    white-space: nowrap;
-    height: auto;
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: flex-start;}
-.song_name_reproductor{
+    align-items: center;
+    gap: 15px;
+    transition: transform 0.3s ease-out;
+}
+.img_single_reproductor{
+    height: 250px;
+    margin: 30px 0px 0px 2px;
+    width: auto;
+    border-radius: 5px;
+    transition: height 0.3s ease-out, opacity 0.2s ease-out;
+}
+    
+/* --- TITULO SINGLE - AUTOR --- */
+.reproductor_names{/* Titulo y Autor Container */
+    margin-left: 10px;
+    width: 250px;
+    height: auto;
+    max-height: 60px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+.song_name_reproductor{/* Título Canción */
     margin: 0px;
     color: white;
     font-family: 'Poppins', sans-serif;
     font-weight: 300;
     font-size: 14px;
-    transition: font-size 0.3s ease; }
-.artist_name_reproductor {
+    transition: font-size 0.3s ease;
+}
+.artist_name_reproductor { /* Nombre Artista */
     margin: 5px 0px 0px 0px;
     color: rgb(161, 161, 161);
     font-family: 'Poppins', sans-serif;
     font-weight: 300;
     font-size: 11px;
-    transition: font-size 0.3s ease; }
+    transition: font-size 0.3s ease; 
+}
 
-/* --- CONFIGURACIÓN DEL TOGGLE FAVORITOS  --- */
-.fav_input {
-    display: none; }
-.btn_fav_label {
+
+/* ------- CONFIGURACIÓN DEL TOGGLE AÑADIR A FAVORITOS -------- */
+.fav_input, .bucle_input {display: none;} /*Checkbox oculto */
+.btn_fav_label, .btn_bucle_label {
     position: relative;
-    bottom: 50px;
-    left: 150px;
     width: 20px;
     height: 20px;
     cursor: pointer;
     border: none;
     background: none;
-    padding: 0; 
-    transition: left 0.3s ease-out;}
-.icon_add_fav, .icon_fav {
-    width: 100%; 
-    height: 100%; 
+    transition: all 0.3s ease-out;
+}
+.icon_add_fav, .icon_fav, .icon_bucle, .icon_bucled {
+    width: 90%; 
+    height: 90%; 
     position: absolute;
-    transition: opacity 0.2s ease-out, transform 0.2s ease-out; }
-.icon_fav {
-    opacity: 0; }
-#fav_toggle:checked ~ .btn_fav_label .icon_add_fav {
-    opacity: 0;
-    transform: scale(0.8);}
-#fav_toggle:checked ~ .btn_fav_label .icon_fav {
-    opacity: 1;
-    transform: scale(1); }
-.btn_fav_label:active .icon_add_fav {
-    transform: scale(0.8); }
-#fav_toggle:checked ~ .btn_fav_label:active .icon_fav {
-    transform: scale(0.8);}
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out; 
+}
+.icon_fav, .icon_bucled {opacity: 0;}
+#fav_toggle:checked ~ .btn_fav_label .icon_add_fav {opacity: 0; transform: scale(0.8);}
+#fav_toggle:checked ~ .btn_fav_label .icon_fav {opacity: 1; transform: scale(1);}
+#fav_toggle:checked ~ .btn_fav_label:active .icon_fav {transform: scale(0.8);}
+.btn_fav_label:active .icon_add_fav {transform: scale(0.8);}
 
-/* -------------- MUSIC OPTIONS -----------*/
+/* ------- CONFIGURACIÓN DEL TOGGLE REPRODUCCIÓN EN BUCLE  ------- */
+.btn_bucle_label:active .icon_bucle {transform: scale(0.8); }
+#bucle_toggle:checked ~ .btn_bucle_label .icon_bucle {opacity: 0; transform: scale(0.8);}
+#bucle_toggle:checked ~ .btn_bucle_label .icon_bucled {opacity: 1; transform: scale(1); }
+#bucle_toggle:checked ~ .btn_bucle_label:active .icon_bucled {transform: scale(0.8);}
+
+/* -------------- OPCIONES DE REPRODUCCIÓN (Barra de progresso, tiempo de reproducción, play / pause... -----------*/
 .div_music_options{
-    border: 0px solid green;
+    border:0px solid green;
     width: 93%;
-    margin: 0;
-    height: auto;
     position: absolute;
     top: 340px;
     gap: 5px;
@@ -112,75 +111,65 @@
     flex-direction: column-reverse;
     justify-content: center;
     align-items: center;   
-    transition: top 0.3s ease-out, transform 0.3s ease-out}
-/* ------PREV_PLAY_NEXT ------*/
+    transition: top 0.3s ease-out, transform 0.3s ease-out;
+}
+/* PREV_PLAY/PAUSE_NEXT */
 .prev_play_next{
     right: 20%;
     margin-top: 5px;
-    gap:20px;
-    width: auto;
+    gap: 20px;
     display: flex;
-    justify-content: center;
+    justify-content: flex-end;
     align-items: center;
-    border: 0px solid red;
-    display: flex;
-    justify-content: center;}
+    transition: all 0.3s ease-out;
+}
 .prev_play_next button {
     margin-top:4px;
     border: none;
-    background-color: transparent;}
+    cursor: pointer;
+    background-color: transparent;
+}
 .prev_play_next .icon_prev, .icon_next{
     width: 15px;
     transform: scale(1);
-    transition: transform 0.2s ease-out; }
-.icon_play, .icon_pause{
-    width: 20px; }
-/* ACTIVES PREV/PLAY/NEXT*/
-.prev_play_next button:active{
-    transform: scale(0.8);}
-.input_play_pause {
-    display: none; }
+    transition: transform 0.2s ease-out;
+}
+.icon_play, .icon_pause{width: 20px;}
+.prev_play_next button:active{transform: scale(0.8);}
+.input_play_pause {display: none;} /* Checkbox Oculto */
 .play_pause_label {
     width: 20px;
     height: 20px;
     cursor: pointer;
     border: none;
     background: none;
-    padding: 0; }
-.div_play_pause_icons{
-    position: relative;}
+    padding: 0; 
+}
+.div_play_pause_icons{position: relative;}
 .icon_play, .icon_pause {
     width: 20px; 
     height: auto;
     position: absolute;
     top: 0px;
     left: 0px;
-    transition: opacity 0.2s ease-out, transform 0.2s ease-out; }
-.icon_pause {
-    opacity: 0;}
-#play_pause:checked ~ .play_pause_label .icon_play {
-    opacity: 0;
-    transform: scale(0.8);}
-#play_pause:checked ~ .play_pause_label .icon_pause {
-    opacity: 1;
-    transform: scale(1); }
-.play_pause_label:active .icon_play {
-    transform: scale(0.8); }
-#play_pause:checked ~ .play_pause_label:active .icon_pause {
-    transform: scale(0.8);}
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out; 
+}
+.icon_pause {opacity: 0;}
+#play_pause:checked ~ .play_pause_label .icon_play {opacity: 0; transform: scale(0.8);}
+#play_pause:checked ~ .play_pause_label .icon_pause {opacity: 1; transform: scale(1);}
+#play_pause:checked ~ .play_pause_label:active .icon_pause {transform: scale(0.8);}
+.play_pause_label:active .icon_play {transform: scale(0.8);}
 
-/*--------- PROGRESS BAR --------*/
+/* PROGRESS BAR */
 .div_progress_bar{
     width: 90%;
-    border: 0px solid palevioletred;
     display: flex;
     flex-direction: row;
     justify-content: center;
     align-items: flex-end;
-    gap: 8px; }
-/* -- BAR -- */
-.song_slider{
-    width: 100%;}
+    gap: 8px;
+}
+.song_slider{width: 100%;}
 .seek_bar{
     appearance: none;
     height: 4px;
@@ -189,19 +178,450 @@
     background-color: rgb(100, 100, 100);
     overflow:hidden;
     margin-bottom: 5px;
-    transition: height 0.15s ease-out;}
+    transition: height 0.15s ease-out;
+}
 .seek_bar::-webkit-slider-thumb{
     appearance: none;
     border-radius: 50px;
     width: 5px;
     height: 5px;
     background-color: rgb(255, 205, 205);
-    box-shadow: -400px 0px 0px 400px rgb(255, 205, 205);}
-.div_progress_bar:hover .seek_bar {
-    height: 6px;}
-.div_progress_bar:hover .seek_bar::-webkit-slider-thumb{
-    box-shadow: -400px 0px 0px 400px red;}
+    box-shadow: -400px 0px 0px 400px rgb(255, 205, 205);
+}
+.div_progress_bar:hover .seek_bar {height: 6px;}
+.div_progress_bar:hover .seek_bar::-webkit-slider-thumb{box-shadow: -400px 0px 0px 400px red;}
+/*  MUSIC TIME  */
+.current_music_time, .total_music_time{
+    color: rgb(174, 174, 174);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 500;
+    font-size: 10px; 
+}
 
+}/* FIN MEDIA MIN-WIDTH 870PX */
+
+
+/* --------------------------- COLA DE REPRODUCCIÓN  -----------------------------------*/
+.cola_reproduccion {display: none;} /* Oculto por defecto (móvil/tablet) */ /*No he podido ponerla en media mobil :( */
+
+@media (min-width: 870px) { /*Mismo meida min-with 870px, si lo quito no se adapta el media de antes*/
+.cola_reproduccion {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 420px;
+    width: 90%;
+    height: 33vh; /* Altura fija para el carrusel */
+    border-top: 1px solid #333;
+    padding-top: 10px;
+    background-color: black;
+    z-index: 10;
+    overflow: hidden;
+    transition: height 0.3s ease-out;
+}
+/* CONTROL ALTURA PARA COLA DE REPRODUCCIÓN */
+@media (max-height: 800px) {.cola_reproduccion { height: 200px;}}
+@media (max-height: 700px) {.cola_reproduccion { height: 100px;}}
+
+.titulo_cola {
+    margin: 0 0 10px 5px;
+    color: #a1a1a1;
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.carrusel_cola { /* Lista / carrusel de canciones */
+    padding: 15px 0px 10px 0px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    height: 100%;
+    align-items: center;
+    padding-bottom: 5px;
+    box-sizing: content-box;
+    position: relative;
+    /* degradado */
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
+    }
+
+.carrusel_cola::-webkit-scrollbar { display: none; scrollbar-width: none;}/* Scrollbar para la cola  OCULTA */
+
+/* ITEMS DEL CARRUSEL (Igamen, titulos y hover) */
+.cola_item {
+    background-color:  #111111;
+    border-radius: 5px;
+    display: flex;
+    width: 95%;
+    flex-direction: row;
+    align-items: center;
+    gap:10px;
+    min-width: 70px;
+    cursor: pointer;
+    opacity: 0.5;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.cola_item:hover { opacity: 0.8; }
+/* Clase active para la canción sonando */
+.cola_item.active {opacity: 1;transform: scale(1.05);}  /*Destaca canción en reproducción */
+
+.cola_item img {/*Imagen Canción */
+    width: 50px;
+    height: 50px;
+    border-radius: 5px;
+    object-fit: cover;
+    margin: 5px;
+}
+
+.cola_item_info { /*Conteiner --> Nombre canción y artista */
+    display: flex;
+    flex-direction: column;
+}
+
+.cola_item_titulo {/*Nombre canción*/
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-size: 10px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+}
+
+.cola_item_artista {/*Nombre artista*/
+    color: #666;
+    font-family: 'Poppins', sans-serif;
+    font-size: 9px;
+}
+
+/* ------------------- - CONTROL ALTURA ---------------- */
+@media (max-height: 500px) {
+    .img_single_reproductor{height: 160px;}
+    .div_music_options{top: 250px;}
+    .reproductor{min-width: 220px;}
+    .reproductor_names{width: 100%; white-space: nowrap;}
+    .prev_play_next{gap: 12px;}}
+@media (max-height: 400px) {
+    .div_contingut_single_reproductor{transform: translateY(-195px); gap: 30px; }
+    .div_music_options{transform: translateY(-160px);}}
+@media (max-height: 250px) {
+    .div_contingut_single_reproductor{transform: translateY(-300px);}
+    .div_music_options{transform: translateY(-240px);}}
+
+}/* -----------------   FIN MEDIA MIN-WIDTH 870PX  ---------------*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ----------------------   MEDIA MOBIL --> MAX-WIDTH 870PX  --------------------*/
+@media (max-width: 870px) {
+
+/* CONTENEDOR PRINCIPAL DE REPROPDUCTOR */
+.reproductor{
+    margin-bottom: 10px;
+    width: 96vw;
+    height: 100px;
+    min-height: 100px;
+    transition: height 0.3s ease-out;
+    background-color: black;
+    border-radius: 10px; 
+    border-left: 2px solid black;
+    border-right: 2px solid black;
+}
+
+/* DIV CON TODO EL MATERIAL DE REPRODUCTOR */
+.div_contenido_reproductor{
+    height: 93%;
+    gap: 0px;
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+/* ---- CONTENIDO DEL SINGLE (imagen y titulos)---- */
+.div_contingut_single_reproductor{
+    margin-left: 10px;
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+}
+.img_single_reproductor{
+    height: 70px;
+    margin: 8px 0px 0px 8px;
+    border-radius: 5px;
+    transition: height 0.3s ease-out;
+}
+/* --- TITULO SINGLE - AUTOR --- */
+.reproductor_names{/* Titulo y Autor Container */
+    margin-right: 10px;
+    min-width: 100px;
+    max-height: 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    transition: transform 0.3s ease-out;
+    max-width: 100px;
+    overflow: hidden;
+    position: relative;
+    -webkit-mask-image: linear-gradient(to right, black 0%, black 85%, transparent 100%);
+    mask-image: linear-gradient(to right, black 0%, black 85%, transparent 100%);
+}
+.song_name_reproductor{/* Título Canción */
+    margin: 0px;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    font-size: 11px;
+    transition: font-size 0.3s ease; 
+    white-space: nowrap; 
+}
+.artist_name_reproductor {/* Nombre Artista */
+    margin: 5px 0px 0px 0px;
+    color: rgb(161, 161, 161);
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    font-size: 10px;
+    transition: font-size 0.3s ease; }
+
+/* ------- CONFIGURACIÓN DEL TOGGLE AÑADIR A FAVORITOS -------- */
+.fav_input, .bucle_input {display: none; } /*Checkbox oculto */
+.btn_fav_label, .btn_bucle_label {
+    position: relative;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    border: none;
+    background: none;
+    transition: left 0.3s ease-out;
+}
+.icon_add_fav, .icon_fav, .icon_bucle, .icon_bucled {
+    width: 100%; 
+    height: 100%; 
+    position: absolute;
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out;
+}
+.icon_fav, .icon_bucled {opacity: 0; }
+#fav_toggle:checked ~ .btn_fav_label .icon_add_fav {opacity: 0; transform: scale(0.8);}
+#fav_toggle:checked ~ .btn_fav_label .icon_fav {opacity: 1; transform: scale(1); }
+.btn_fav_label:active .icon_add_fav {transform: scale(0.8); }
+#fav_toggle:checked ~ .btn_fav_label:active .icon_fav {transform: scale(0.8);}
+
+/* ------- CONFIGURACIÓN DEL TOGGLE REPRODUCCIÓN EN BUCLE  ------- */
+.btn_bucle_label:active .icon_bucle {transform: scale(0.8); }
+#bucle_toggle:checked ~ .btn_bucle_label .icon_bucle {opacity: 0; transform: scale(0.8);}
+#bucle_toggle:checked ~ .btn_bucle_label .icon_bucled {opacity: 1; transform: scale(1); }
+#bucle_toggle:checked ~ .btn_bucle_label:active .icon_bucled {transform: scale(0.8);}
+
+/* -------------- CONFIGURACIÓN --> DESPLAZAR REPRODUCTOR A FULL-HEIGHT ----------- */
+.reproductor_fo_fullheight {display: none;}
+.reproductor_fo_fullheight_label {
+    position: absolute;
+    top:  10%;
+    right: 1%;
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+.icon_reproductor_fo_fullheight_white, .icon_reproductor_fo_fullheight_red {
+    width: 10px; 
+    transform: rotate(-90deg);
+    height: auto; 
+    position: absolute;
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out; 
+}
+.icon_reproductor_fo_fullheight_red{opacity: 0;}
+/* BOTÓN REPRODUCTOR TO FULLHEGHT -->  Hovers Y Actives */
+.reproductor_fo_fullheight_label:hover .icon_reproductor_fo_fullheight_red{opacity: 1;}
+.reproductor_fo_fullheight_label:hover .icon_reproductor_fo_fullheight_white{opacity: 0;}
+.reproductor_fo_fullheight_label:active .icon_reproductor_fo_fullheight_red{transform: scale(0.8) rotate(-90deg);}
+.reproductor_fo_fullheight_label:active .icon_reproductor_fo_fullheight_white{transform: scale(0.8) rotate(-90deg); opacity: 0;}
+/* REPRODUCTOR FULLHEGHT */
+#reproductor_fo_fullheight:checked ~ .reproductor_fo_fullheight_label .icon_reproductor_fo_fullheight_red{transform: rotate(90deg);}
+#reproductor_fo_fullheight:checked ~ .reproductor_fo_fullheight_label .icon_reproductor_fo_fullheight_white{transform: rotate(90deg);}
+#reproductor_fo_fullheight:checked ~ .main_div .reproductor {height: 100%;}
+#reproductor_fo_fullheight:checked ~ .main_div .home {height: 0%;}
+#reproductor_fo_fullheight:checked ~ .main_div .div_contenido_reproductor{
+    height: 100%;
+    width: 100%;
+    position: relative;
+    display: flex;
+    overflow: hidden;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+#reproductor_fo_fullheight:checked ~ .main_div .div_contingut_single_reproductor{
+    margin: 0px 0px 0px 0px;
+    width: auto;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 15px;
+    transition: transform 0.3s ease-out;
+}
+#reproductor_fo_fullheight:checked ~ .main_div .img_single_reproductor{
+    width: 400px;
+    margin: 40px 0px 0px 0px;
+    height: auto;
+    border-radius: 5px;
+    transition: height 0.3s ease-out, opacity 0.2s ease-out, width 0.3s ease-out;
+}
+#reproductor_fo_fullheight:checked ~ .main_div .div_music_options{
+    width: 85vw;
+    height: auto;
+    position: absolute;
+    bottom: 3%;
+    left: 6%;
+    gap: 5px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;   
+    transition: top 0.3s ease-out, transform 0.3s ease-out;
+}
+#reproductor_fo_fullheight:checked ~ .main_div .reproductor_names{min-width: 200px;}
+#reproductor_fo_fullheight:checked ~ .main_div .song_name_reproductor{font-size: 14px;}
+/* FLECHA DESPLEGAR REPRODUCTOR */
+#reproductor_fo_fullheight:checked ~ .main_div .reproductor_fo_fullheight_label {
+    top: 1%;
+    left: 48%;
+    transform: rotate(180deg);
+}
+
+/* ---- CONTROL ALTURA CON REPRODUCTOR EN FULLHEIGHT-----*/
+@media (max-height: 700px) {#reproductor_fo_fullheight:checked ~ .main_div .img_single_reproductor{width: 300px;}}
+@media (max-height: 600px) {#reproductor_fo_fullheight:checked ~ .main_div .img_single_reproductor{width: 200px;}}
+@media (max-height: 480px) {#reproductor_fo_fullheight:checked ~ .main_div .img_single_reproductor{width: 100px;}}
+@media (max-height: 380px){
+    #reproductor_fo_fullheight:checked ~ .main_div .div_music_options{transform: translateY(-30px);}
+    #reproductor_fo_fullheight ~ .main_div .reproductor_fo_fullheight_label {display: none;}
+    #reproductor_fo_fullheight:checked ~ .main_div .img_single_reproductor{width: 0px;}
+    #reproductor_fo_fullheight:checked ~ .main_div .reproductor_names{transform: translateY(-200px);}
+}
+
+/* -------------- OPCIONES DE REPRODUCCIÓN (Barra de progresso, tiempo de reproducción, play / pause... -----------*/
+.div_music_options{
+    width: 70%;
+    gap: 12px;
+    margin-right: 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;   
+    transition: all 0.3s ease-out
+}
+/* ------PREV_PLAY_NEXT ------*/
+.prev_play_next{
+    margin-top: 5px;
+    gap: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+}
+.prev_play_next button {
+    margin-top:4px;
+    border: none;
+    background-color: transparent;
+}
+.prev_play_next .icon_prev, .icon_next{
+    width: 15px;
+    transform: scale(1);
+    transition: transform 0.2s ease-out; 
+}
+.icon_play, .icon_pause{width: 20px;}
+
+/* PREV_PLAY/PAUSE_NEXT  */
+.prev_play_next button:active{transform: scale(0.8);}
+.input_play_pause {display: none;} /* Checkbox Oculto */
+.play_pause_label {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    border: none;
+    background: none;
+}
+.div_play_pause_icons{position: relative;}
+.icon_play, .icon_pause {
+    width: 20px; 
+    height: auto;
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    transition: opacity 0.2s ease-out, transform 0.2s ease-out; 
+}
+.icon_pause {opacity: 0;}
+.play_pause_label:active .icon_play {transform: scale(0.8);}
+#play_pause:checked ~ .play_pause_label .icon_play {opacity: 0; transform: scale(0.8);}
+#play_pause:checked ~ .play_pause_label .icon_pause {opacity: 1; transform: scale(1);}
+#play_pause:checked ~ .play_pause_label:active .icon_pause {transform: scale(0.8);}
+
+/* PROGRESS BAR */
+.div_progress_bar{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 8px;
+    transition: width 1s ease-out;
+}
+.song_slider{width: 100%;}
+.seek_bar{
+    opacity: 1;
+    appearance: none;
+    height: 4px;
+    width: 100%;
+    border-radius: 10px;
+    background-color: rgb(100, 100, 100);
+    overflow:hidden;
+    margin-bottom: 5px;
+}
+.seek_bar::-webkit-slider-thumb{
+    appearance: none;
+    border-radius: 50px;
+    width: 5px;
+    height: 5px;
+    background-color: rgb(255, 205, 205);
+    box-shadow: -400px 0px 0px 400px rgb(255, 205, 205);
+}
+.div_progress_bar:hover .seek_bar {height: 6px;}
+.div_progress_bar:hover .seek_bar::-webkit-slider-thumb{box-shadow: -400px 0px 0px 400px red;}
 
 /* --- CURRENT MUSIC TIME --- */
 .current_music_time, .total_music_time{
@@ -210,25 +630,7 @@
     font-weight: 500;
     font-size: 10px; }
 
+/* --- CONTROL ALTURA ----*/
+@media (max-height: 380px) {#reproductor_fo_fullheight:not(:checked) ~ .main_div .reproductor{height: 100%;} /**/ .main_div .biblioteca {height: 0px !important;}}
 
-/* ------------------- - CONTROL ALTURA ---------------- */
-@media (max-height: 500px) {
-    .img_single_reproductor{height: 160px;}
-    .div_music_options{top: 250px;}
-    .reproductor{min-width: 220px;}
-    .btn_fav_label {left: 140px;}
-    .reproductor_names{width: 130px;}
-    .home{width: 70vw;} /* -- a altre document --*/
-}
-@media (max-height: 400px) {
-    .div_contingut_single_reproductor{transform: translateY(-185px);}
-    .div_music_options{transform: translateY(-160px);}
-}
-@media (max-height: 250px) {
-    .div_contingut_single_reproductor{transform: translateY(-250px);}
-    .div_music_options{transform: translateY(-240px);}
-}
-
-
-
-}
+}/* -------------- FIN MEDIA MOBIL MAX-WIDTH 870PX --------------------- */

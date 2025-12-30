@@ -1,5 +1,20 @@
+html, body {
+    margin: 0;
+    padding: 0; 
+    height: 100vh;    /* altura igual a la ventana visible */
+    overflow: hidden;
+    background-color: rgb(26, 23, 23);
+    user-select: none;}
+
+
+.main_div{
+    height: calc(100vh - 105px); 
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;}
+
 header.menu {
-    border: 0px solid white;
     border-radius: 10px;
     height: 75px;
     background-color: black;
@@ -13,14 +28,15 @@ header.menu {
     margin-left: 10px;}
 
 .objetos_menu {
-    border: 0px solid white;
     width: 100%;
     height: 50px;
+    gap: 70px;
     display: flex;
     justify-content: space-around;
     align-items: center;
     max-width: 700px;
-    margin: 0 auto; }
+    margin: 0 auto;
+    transition: all 0.3s ease-out; }
 /* ---- BIBLIOTECA Y HOME ------ */
 .input_biblioteca {
     display: none; }
@@ -39,8 +55,6 @@ header.menu {
     transform: scale(1);
     position: absolute;
     transition: opacity 0.2s ease-out, transform 0.2s ease-out; }
-#input_biblioteca:checked ~ .main_div .biblioteca {
-    width: 0px;}
 .label_biblioteca:active .icon_biblioteca {
     transform: scale(0.8); }
 .h2_biblio{
@@ -48,7 +62,7 @@ header.menu {
 
 .objetos_menu button {
     background-color: transparent;
-    border: 0px solid red;
+    border: none;
     width: 40px;
     height: 40px; }
 .icon_home {
@@ -103,6 +117,8 @@ header.menu {
     width: 25px;
     margin: 10px 0px 10px 10px;
     filter: brightness(50%); }
-@media (max-width: 600px) {
+@media (max-width: 870px) {
     .div_buscador{width: 100px;}
+    .objetos_menu{gap: 0px;
+}
 }
