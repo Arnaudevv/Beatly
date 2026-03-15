@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión en Beatly</title>
+    <meta name="description" content="Tu música y tus álbumes, todo en un reproductor web elegante y fácil de usar.">
+    <link rel="icon" type="image/png" href="img/header/Isotipo.png">
+    <link rel="stylesheet" href="Css/login.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="login-container">
+        <img src="img/header/Isotipo.png" alt="logo" class="login-logo">
+        <h1 class="login-title">¡Hola de <br> nuevo!</h1>
+
+        <form class="login-form" action="/login" method="post">
+            <p class="login-userData">Correo electrónico o nombre de usuario</p>
+            <input type="text" name="username" required class="login-input">
+
+            <p class="login-userData p-password">Contraseña</p>
+            <input type="password" name="password" required class="login-input input-password">
+
+            <button type="submit" class="login-button">Continuar</button>
+        </form>
+
+        <p class="signup-link sl1">
+            ¿No tienes cuenta?
+            <a class="signup-link sl2" href="/register.html">Regístrate</a>
+        </p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+/* =============================================
+   BASE — Reset y configuración global
+   ============================================= */
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    overflow: hidden;
+    background-color: rgb(20, 20, 20);
+    font-family: 'Poppins', sans-serif;
+    user-select: none;
+}
+
+/* =============================================
+   LAYOUT — Contenedor principal centrado
+   ============================================= */
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    padding-top: 30px;
+    box-sizing: border-box;
+    transition: padding-bottom 0.3s ease-in-out;
+}
+
+.login-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 350px;
+    margin-top: 20px;
+}
+
+/* =============================================
+   LOGO — Animación al hover
+   ============================================= */
+.login-logo {
+    width: 40px;
+    transition: transform 0.2s ease-in-out;
+}
+.login-logo:hover { transform: rotate(30deg) scale(1.2); }
+
+/* =============================================
+   TIPOGRAFÍA — Título y etiquetas de campo
+   ============================================= */
+.login-title {
+    color: white;
+    font-size: 50px;
+    font-weight: 700;
+    line-height: 60px;
+    text-align: center;
+    margin: 10px;
+}
+
+.login-userData {
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+    text-wrap: nowrap;
+    margin: 0 0 5px 0;
+}
+
+/* =============================================
+   INPUTS — Campos de texto y contraseña
+   ============================================= */
+.login-input {
+    width: 100%;
+    height: 50px;
+    padding: 0 20px;
+    box-sizing: border-box;
+    background-color: rgb(20, 20, 20);
+    border: 1px solid rgb(122, 122, 122);
+    border-radius: 5px;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color 0.2s ease;
+    margin-top: 5px; 
+}
+.login-input:hover { border-color: rgb(199, 199, 199); }
+
+/* Separación extra sobre la etiqueta de contraseña */
+.p-password { margin: 20px 0 0 0; }
+
+/* Separación extra bajo el campo de usuario */
+.input-username { margin-bottom: 20px; }
+
+/* =============================================
+   BOTÓN — Acción principal
+   ============================================= */
+.login-button {
+    width: 100%;
+    height: 50px;
+    margin-top: 20px;
+    background-color: rgb(255, 0, 0);
+    border: none;
+    border-radius: 50px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.1s ease-in-out;
+}
+.login-button:hover  { transform: scale(1.03); }
+.login-button:active { transform: scale(1); }
+
+/* =============================================
+   ENLACE — Registro / inicio de sesión
+   ============================================= */
+.signup-link {
+    color: rgb(138, 138, 138);
+    width: 160px;
+    text-align: center;
+    line-height: 35px;
+    margin-top: 30px;
+}
+
+/* Enlace secundario animado */
+.sl2 {
+    display: inline-block;
+    margin-top: 10px;
+    color: white;
+    text-decoration: none;
+    transition: transform 0.1s ease-in-out;
+}
+.sl2:hover { transform: scale(1.04); }
