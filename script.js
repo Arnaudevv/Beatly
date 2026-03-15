@@ -815,10 +815,3 @@ if (btnHome) {
         // queremos seguir mostrando su distintivo rojo aunque el usuario vuelva a Home.
     });
 }
-
-/* =========== LOGIN PAGE ===========*/
-// Permite ver la contraseña
-function togglePassword() {
-    const input = document.getElementById('togglePassword');
-    input.type = input.type === "password" ? "text" : "password";
-}

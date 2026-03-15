@@ -9,8 +9,27 @@ html, body {
     background-color: rgb(20, 20, 20);
     font-family: 'Poppins', sans-serif;
     user-select: none;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
+/* Scrollbar */
+::-webkit-scrollbar {width: 8px;}
+::-webkit-scrollbar-track {background: transparent;}
+::-webkit-scrollbar-thumb {background: rgb(120, 120, 120); border-radius: 10px;}
+::-webkit-scrollbar-thumb:hover {background: rgb(160, 160, 160);}
+* {scrollbar-width: thin; scrollbar-color: rgb(120,120,120) transparent;}
 
+
+.arrow-link {
+    color: white;
+    text-decoration: none;
+    margin-top: 20px;
+    margin-left: 40px;
+    display: inline-block;
+    transition: all 0.1s ease-in-out;
+}
+.arrow {font-size: 20px; font-weight: 100;}
+.arrow-link:hover {transform: scale(1.1);}
 /* =============================================
    LAYOUT — Contenedor principal centrado
    ============================================= */
@@ -19,10 +38,8 @@ html, body {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    height: 100vh;
-    padding-top: 30px;
+    height: auto;
     box-sizing: border-box;
-    transition: padding-bottom 0.3s ease-in-out;
 }
 
 .login-form {
@@ -84,7 +101,7 @@ html, body {
 .p-password { margin: 20px 0 0 0; }
 
 /* Separación extra bajo el campo de usuario */
-.input-username { margin-bottom: 20px; }
+.p-email { margin-top: 20px; }
 
 /* =============================================
    BOTÓN — Acción principal
@@ -110,7 +127,6 @@ html, body {
    ============================================= */
 .signup-link {
     color: rgb(138, 138, 138);
-    width: 160px;
     text-align: center;
     line-height: 35px;
     margin-top: 30px;
@@ -125,3 +141,13 @@ html, body {
     transition: transform 0.1s ease-in-out;
 }
 .sl2:hover { transform: scale(1.04); }
+
+/* ===== VALIDACIÓN PHP =====*/
+/* Borde rojo en inputs con error */
+.input-error { border-color: rgb(255, 60, 60) !important; }
+/* Mensaje de error bajo el input */
+.field-error {
+    color: rgb(255, 80, 80);
+    font-size: 11px;
+    margin: 4px 0 0 2px;
+}

@@ -1,3 +1,4 @@
+<?php session_start(); ?>
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -20,7 +21,7 @@
         <header class="menu">
             <img src="img/header/Imagotipo.png" alt="logo" class="logo">
             <div class="objetos_menu">
-                    <label for="input_biblioteca" class="label_biblioteca"><img class="icon_biblioteca" alt="icon_biblioteca" src="img/header/icon_biblioteca.png">
+                <label for="input_biblioteca" class="label_biblioteca"><img class="icon_biblioteca" alt="icon_biblioteca" src="img/header/icon_biblioteca.png">
                     <h2 class="h2_biblio">Biblioteca</h2>
                 </label>
                 <button class="btn_home"><img class="icon_home" alt="icon_home" src="img/header/icon_home.png">
@@ -33,6 +34,43 @@
                     </form>
                 </div>
             </div>
+
+            <?php if (isset($_SESSION['user_id'])): ?>
+
+                <!-- USUARIO LOGUEADO: checkbox + botón + dropdown -->
+                <div class="user-wrapper">
+                    <input type="checkbox" id="user-toggle" class="user-toggle">
+                    <label for="user-toggle" class="user-btn">
+                        <img class="icon-user" src="img/header/icon_user.png">
+                    </label>
+                    <div class="user-dropdown">
+                        <img class="icon-user iu2" src="img/header/icon_user.png">
+                        <h1 class="user-name"><?= htmlspecialchars($_SESSION['username']) ?></h1>
+                        <a href="logout.php" class="logout">Cerrar sesión</a>
+
+                        <!-- Checkbox que controla el slide de "Borrar cuenta" -->
+                        <input type="checkbox" id="delete-toggle" class="delete-toggle">
+                        <div class="delete-outer">
+                            <div class="delete-slider">
+                                <!-- Panel 1: botón "Borrar cuenta" -->
+                                <label for="delete-toggle" class="delete-account">Borrar cuenta</label>
+                                <!-- Panel 2: confirmación -->
+                                <div class="delete-confirm-panel">
+                                    <form action="delete_account.php" method="post">
+                                        <button type="submit" class="btn-borrar">Borrar</button>
+                                    </form>
+                                    <label for="delete-toggle" class="btn-cancelar">Cancelar</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            <?php else: ?>
+                <!-- SIN SESIÓN: botón de iniciar sesión (sin cambios) -->
+                <button class="login-btn"><a href="login.php">Iniciar sesión</a></button>
+            <?php endif ?>
+
         </header>
         <input type="checkbox" id="reproductor_fo_fullheight" class="reproductor_fo_fullheight">
         <div class="main_div">

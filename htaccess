@@ -1,0 +1,2 @@
+# Establece index.php como archivo por defecto
+DirectoryIndex index.php index.html

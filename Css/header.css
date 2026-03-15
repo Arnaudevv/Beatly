@@ -122,3 +122,195 @@ header.menu {
     .objetos_menu{gap: 0px;
 }
 }
+
+/* LOGIN BUTTON */
+.login-btn {
+    margin-right: 20px;
+    background-color: transparent;
+    border: 1px solid transparent;
+    width: 120px;
+    height: 35px;
+    border-radius: 5px;
+    transition: all 0.2s ease-in-out;
+} .login-btn:hover {border-color: rgb(80, 80, 80); background-color: rgb(10, 10, 10);}
+.login-btn a {
+    text-decoration: none;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 300;
+    font-size: 13px;
+    text-wrap: nowrap;
+}
+
+/* ── Botón y dropdown de usuario ── */
+.user-toggle { display: none; }
+.user-wrapper {
+    position: relative;
+    margin-right: 20px;
+    flex-shrink: 0;
+    transition: all 0.3s ease-in-out;
+    z-index: 99999;
+}
+.user-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background-color: transparent;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+.user-btn:hover { background-color: rgb(24, 24, 24); }
+.user-toggle:checked ~ .user-btn { border-color: white; }
+.icon-user {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+    pointer-events: none;
+    transition: transform 20s ease;
+}
+.user-btn:hover .icon-user{ transform: scale(1.05) rotate(9999deg);}
+.user-dropdown {
+    display: none;
+    position: absolute;
+    top: calc(100% + 10px);
+    right: 0;
+    overflow: hidden;
+    background-color: black;
+    border-radius: 8px;
+    min-width: 180px;
+    z-index: 999;
+    background-color: rgb(12, 12, 12);
+    width: 200px;
+    border: 2px solid rgb(65, 0, 0);
+    padding: 20px 0px 0px 0px;
+    height: 200px;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+}
+.user-toggle:checked ~ .user-dropdown { 
+    display: flex; 
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+.user-name {font-size: 20px;}
+.iu2 {width: 60px; height: 60px;}
+.logout,
+.delete-account {
+    appearance: none;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    display: block;
+}
+
+.logout {
+    appearance: none;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    display: block;
+    cursor: pointer;
+    margin-top: 13px;
+    font-size: 15px;
+    font-weight: 200;
+    width: 100%;
+    text-align: center;
+    padding: 5px 0;
+    color: white;
+    text-decoration: none;
+    background:
+        linear-gradient(to right, rgb(12,12,12), rgb(145,145,145), rgb(145,145,145), rgb(12,12,12)) top / 100% 1px no-repeat,
+        linear-gradient(to right, rgb(12,12,12), rgb(145,145,145), rgb(145,145,145), rgb(12,12,12)) bottom / 100% 1px no-repeat;
+    background-color: transparent;
+    transition: background-color 0.2s ease-in-out;
+}
+.logout:hover { background-color: rgb(22, 22, 22); }
+
+/* ── Slide "Borrar cuenta" ── */
+.delete-toggle { display: none; }
+
+.delete-outer {
+    width: 100%;
+    overflow: hidden;
+    margin-top: auto; /* empuja hacia abajo */
+}
+
+/* Dos paneles en fila, cada uno ocupa el 100% del contenedor */
+.delete-slider {
+    display: flex;
+    width: 200%;
+    transition: transform 0.3s ease;
+}
+
+/* Al marcar el checkbox, desliza para mostrar el panel de confirmación */
+.delete-toggle:checked ~ .delete-outer .delete-slider {
+    transform: translateX(-50%);
+}
+
+/* Panel 1 — botón "Borrar cuenta" */
+.delete-account {
+    width: 50%;
+    box-sizing: border-box;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 200;
+    color: rgb(150, 0, 0);
+    text-align: center;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    transition: background-color 0.2s ease-in-out;
+}
+.delete-account:hover { background-color: rgb(24, 0, 0); }
+
+/* Panel 2 — confirmación */
+.delete-confirm-panel {
+    width: 50%;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 35px;
+}
+
+.btn-borrar,
+.btn-cancelar {
+    appearance: none;
+    border: none;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+    cursor: pointer;
+    border-radius: 4px;
+    padding: 4px 12px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-borrar {
+    background-color: rgb(49, 0, 0);
+    color: rgb(255, 160, 160);
+}
+.btn-borrar:hover { background-color: rgb(150, 0, 0); }
+
+.btn-cancelar {
+    background-color: rgb(32, 32, 32);
+    color: rgb(156, 156, 156);
+    display: flex;
+    align-items: center;
+}
+.btn-cancelar:hover { background-color: rgb(60, 60, 60); }
+
+@media (max-width: 1000px) {
+    .user-wrapper,
+    .login-btn {
+        transform: translateX(20px);
+    }
+}
